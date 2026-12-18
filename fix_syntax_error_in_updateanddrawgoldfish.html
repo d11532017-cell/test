@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日台文化祭 | 日台文化交流祭</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter + Noto Sans TC + Noto Sans JP + Shippori Mincho -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Shippori+Mincho:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vermilion: '#C83E2B',     // 鳥居朱紅 / 祭典燈籠紅
+            indigoDeep: '#1B2A4A',    // 藍染深藍
+            washi: '#FBF8F3',         // 和紙暖白
+            ink: '#1E1B18',           // 墨色
+            goldLeaf: '#D4A853',      // 金箔 accents
+            matcha: '#4A6B5D'         // 抹茶/台灣山茶綠
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'Noto Sans JP', 'sans-serif'],
+            serif: ['Shippori Mincho', 'Noto Sans TC', 'Noto Sans JP', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FBF8F3;
+      color: #1E1B18;
+      overflow-x: hidden;
+    }
+    /* 細緻日式波浪/雲紋背景裝飾 */
+    .seigaiha-pattern {
+      background-image: radial-gradient(circle at 10px 10px, rgba(200, 62, 43, 0.08) 2px, transparent 0);
+      background-size: 24px 24px;
+    }
+    /* 燈籠微幅搖曳動畫 */
+    @keyframes lanternSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    .lantern-sway {
+      transform-origin: top center;
+      animation: lanternSway 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="seigaiha-pattern antialiased">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-washi/90 border-b border-ink/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- 品牌 Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-full bg-vermilion text-white font-serif font-bold flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          祭
+        </span>
+        <div class="leading-tight">
+          <div id="brand-title" class="font-serif font-bold text-base sm:text-lg text-indigoDeep">日台文化祭</div>
+          <div id="brand-sub" class="text-[11px] text-ink/60 tracking-wider">TAIWAN × JAPAN</div>
+        </div>
+      </a>
+
+      <!-- 桌機導覽連結 -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-ink/80">
+        <a href="#about" data-i18n="nav.about" class="hover:text-vermilion transition-colors">關於祭典</a>
+        <a href="#schedule" data-i18n="nav.schedule" class="hover:text-vermilion transition-colors">節目時刻</a>
+        <a href="#zones" data-i18n="nav.zones" class="hover:text-vermilion transition-colors">特色展區</a>
+        <a href="#games" data-i18n="nav.games" class="hover:text-vermilion transition-colors">祭典遊戲</a>
+        <a href="#access" data-i18n="nav.access" class="hover:text-vermilion transition-colors">交通資訊</a>
+      </nav>
+
+      <!-- 語系切換器 + 預約按鈕 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="inline-flex rounded-full bg-ink/5 p-1 border border-ink/10" role="group" aria-label="Language Switcher">
+          <button
+            type="button"
+            id="btn-zh"
+            onclick="setLanguage('zh')"
+            class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition-all bg-vermilion text-white shadow-sm"
+          >
+            中文
+          </button>
+          <button
+            type="button"
+            id="btn-ja"
+            onclick="setLanguage('ja')"
+            class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition-all text-ink/70 hover:text-ink"
+          >
+            日本語
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="openModal()"
+          data-i18n="cta.reserve"
+          class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-indigoDeep text-white text-xs sm:text-sm font-medium hover:bg-vermilion transition-colors shadow-sm"
+        >
+          免費索票
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主視覺 Hero -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-indigoDeep via-[#243963] to-[#3B1D24] text-white">
+    <!-- 裝飾燈籠 (SVG) -->
+    <div class="hidden sm:flex justify-between max-w-6xl mx-auto px-8 pointer-events-none absolute inset-x-0 top-0">
+      <div class="lantern-sway flex flex-col items-center">
+        <div class="w-0.5 h-8 bg-goldLeaf/70"></div>
+        <div class="w-12 h-16 rounded-2xl bg-vermilion border-2 border-goldLeaf/80 shadow-lg flex items-center justify-center font-serif font-bold text-goldLeaf text-xl">
+          日
+        </div>
+      </div>
+      <div class="lantern-sway flex flex-col items-center" style="animation-delay: 1.2s;">
+        <div class="w-0.5 h-12 bg-goldLeaf/70"></div>
+        <div class="w-12 h-16 rounded-2xl bg-vermilion border-2 border-goldLeaf/80 shadow-lg flex items-center justify-center font-serif font-bold text-goldLeaf text-xl">
+          台
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-goldLeaf text-xs sm:text-sm font-medium mb-6">
+        <span>🏮</span>
+        <span data-i18n="hero.badge">2026 台北華山・雙城文化交流祭</span>
+      </div>
+
+      <h1 data-i18n="hero.title" class="font-serif font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight max-w-4xl mx-auto">
+        燈火相連・跨越海峽的日台文化祭
+      </h1>
+
+      <p data-i18n="hero.subtitle" class="mt-5 text-base sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
+        從職人手作、街頭屋台、傳統音樂到當代影像，一場同時感受台灣熱情與日本美學的週末盛會。
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <button
+          type="button"
+          onclick="openModal()"
+          data-i18n="hero.primaryCta"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-vermilion hover:bg-[#b23322] text-white font-semibold shadow-lg transition-all"
+        >
+          立即免費預約入場
+        </button>
+        <a
+          href="#schedule"
+          data-i18n="hero.secondaryCta"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-medium transition-all"
+        >
+          查看演出時刻表
+        </a>
+      </div>
+
+      <!-- 關鍵資訊列 -->
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+        <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+          <div class="text-xs text-goldLeaf font-semibold uppercase tracking-wider" data-i18n="meta.dateLabel">日期</div>
+          <div class="mt-1 font-semibold text-sm sm:text-base" data-i18n="meta.dateValue">2026年10月24日 – 10月25日</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+          <div class="text-xs text-goldLeaf font-semibold uppercase tracking-wider" data-i18n="meta.venueLabel">地點</div>
+          <div class="mt-1 font-semibold text-sm sm:text-base" data-i18n="meta.venueValue">華山1914文化創意產業園區</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+          <div class="text-xs text-goldLeaf font-semibold uppercase tracking-wider" data-i18n="meta.ticketLabel">票價</div>
+          <div class="mt-1 font-semibold text-sm sm:text-base" data-i18n="meta.ticketValue">免費入場（建議事前預約）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 關於祭典 -->
+  <section id="about" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <span class="text-vermilion font-semibold text-sm tracking-widest uppercase" data-i18n="about.tag">ABOUT FESTIVAL</span>
+        <h2 data-i18n="about.title" class="font-serif font-bold text-2xl sm:text-4xl text-indigoDeep leading-snug">
+          以味蕾、聲響與工藝，對話彼此的日常
+        </h2>
+        <p data-i18n="about.desc1" class="text-ink/80 leading-relaxed">
+          日台文化祭匯集來自台灣與日本的獨立品牌、地方觀光協會與表演團隊。無論你是第一次造訪的旅人，或是在異鄉生活的居民，都能在這裡找到熟悉的溫度與驚喜。
+        </p>
+        <p data-i18n="about.desc2" class="text-ink/80 leading-relaxed">
+          全場提供雙語導覽與多語言市集標示，讓交流沒有門檻，每一場對談都成為跨文化的記憶。
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+        <div class="rounded-2xl overflow-hidden shadow-md bg-white border border-ink/10">
+          <img
+            src="https://placehold.co/600x460/C83E2B/FBF8F3?text=Taiwan+Night+Market"
+            onerror="this.src='https://placehold.co/600x460/C83E2B/FBF8F3?text=Festival'"
+            alt="Taiwan Night Market"
+            class="w-full h-44 sm:h-52 object-cover"
+          />
+          <div class="p-3.5">
+            <div class="font-semibold text-sm text-indigoDeep" data-i18n="about.card1">台灣夜市與茶席</div>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-md bg-white border border-ink/10 mt-6">
+          <img
+            src="https://placehold.co/600x460/1B2A4A/FBF8F3?text=Japanese+Yatai"
+            onerror="this.src='https://placehold.co/600x460/1B2A4A/FBF8F3?text=Festival'"
+            alt="Japanese Yatai"
+            class="w-full h-44 sm:h-52 object-cover"
+          />
+          <div class="p-3.5">
+            <div class="font-semibold text-sm text-indigoDeep" data-i18n="about.card2">日本屋台與工藝</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 節目時刻表 -->
+  <section id="schedule" class="py-16 sm:py-24 bg-white/75 border-y border-ink/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-vermilion font-semibold text-sm tracking-widest uppercase" data-i18n="schedule.tag">STAGE SCHEDULE</span>
+          <h2 data-i18n="schedule.title" class="font-serif font-bold text-2xl sm:text-4xl text-indigoDeep mt-1">
+            主舞台節目時刻表
+          </h2>
+        </div>
+
+        <!-- 日期篩選按鈕 -->
+        <div class="inline-flex rounded-full bg-ink/5 p-1 border border-ink/10 self-start sm:self-auto" role="tablist">
+          <button
+            type="button"
+            id="day-1-btn"
+            onclick="setScheduleDay('day1')"
+            class="px-4 py-2 rounded-full text-sm font-semibold bg-indigoDeep text-white transition-all"
+            data-i18n="schedule.day1"
+          >
+            10/24 (六)
+          </button>
+          <button
+            type="button"
+            id="day-2-btn"
+            onclick="setScheduleDay('day2')"
+            class="px-4 py-2 rounded-full text-sm font-semibold text-ink/70 hover:text-ink transition-all"
+            data-i18n="schedule.day2"
+          >
+            10/25 (日)
+          </button>
+        </div>
+      </div>
+
+      <div id="schedule-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- 特色展區 -->
+  <section id="zones" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-vermilion font-semibold text-sm tracking-widest uppercase" data-i18n="zones.tag">FEATURED ZONES</span>
+      <h2 data-i18n="zones.title" class="font-serif font-bold text-2xl sm:text-4xl text-indigoDeep mt-1">
+        四大文化探索展區
+      </h2>
+      <p data-i18n="zones.subtitle" class="mt-3 text-ink/75 text-sm sm:text-base">
+        點擊展區卡片可完成數位集章，集滿 4 個印章即可解鎖祭典限定紀念徽章兌換提示。
+      </p>
+    </div>
+
+    <div id="zones-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- 文化祭遊戲體驗區：撈金魚 & 套圈圈 -->
+  <section id="games" class="py-16 sm:py-24 bg-white/85 border-y border-ink/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-vermilion font-semibold text-sm tracking-widest uppercase" data-i18n="games.tag">FESTIVAL ARCADE</span>
+        <h2 data-i18n="games.title" class="font-serif font-bold text-2xl sm:text-4xl text-indigoDeep mt-1">
+          文化祭經典遊戲攤位
+        </h2>
+        <p data-i18n="games.subtitle" class="mt-3 text-ink/75 text-sm sm:text-base">
+          在限時挑戰中體驗撈金魚與套圈圈，累積分數還能順便解鎖數位集章印章！
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- 遊戲一：撈金魚 -->
+        <div class="rounded-3xl bg-washi border border-ink/10 shadow-md p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">🐠</span>
+                <h3 data-i18n="game.goldfish.title" class="font-serif font-bold text-xl sm:text-2xl text-indigoDeep">
+                  撈金魚挑戰
+                </h3>
+              </div>
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
+                <span class="px-3 py-1 rounded-full bg-indigoDeep/10 text-indigoDeep">
+                  <span data-i18n="game.time">時間</span>: <span id="gf-time">20</span>s
+                </span>
+                <span class="px-3 py-1 rounded-full bg-vermilion/10 text-vermilion">
+                  <span data-i18n="game.score">分數</span>: <span id="gf-score">0</span>
+                </span>
+              </div>
+            </div>
+            <p data-i18n="game.goldfish.desc" class="text-sm text-ink/75 mb-4">
+              點擊游動中的金魚撈取！紅白金魚 +10 分、黑出目金魚 +25 分，巨大稀有魚 +200000 分。
+            </p>
+
+            <!-- 撈金魚水池畫布 -->
+            <div class="relative rounded-2xl overflow-hidden border-2 border-indigoDeep/25 bg-gradient-to-b from-[#38bdf8] via-[#0284c7] to-[#0369a1] h-72 select-none shadow-inner">
+              <canvas id="goldfish-canvas" class="w-full h-full block cursor-pointer"></canvas>
+              <div id="gf-overlay" class="absolute inset-0 bg-indigoDeep/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-white p-4 text-center">
+                <div id="gf-status" data-i18n="game.goldfish.ready" class="font-serif font-bold text-xl mb-3">
+                  準備好紙網了嗎？
+                </div>
+                <button
+                  type="button"
+                  onclick="startGoldfishGame()"
+                  data-i18n="game.start"
+                  class="px-6 py-2.5 rounded-full bg-vermilion hover:bg-[#b23322] text-white font-semibold shadow-lg transition-all"
+                >
+                  開始遊戲
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between text-xs text-ink/65">
+            <span id="gf-best"></span>
+            <button type="button" onclick="startGoldfishGame()" data-i18n="game.restart" class="font-semibold text-indigoDeep hover:text-vermilion transition-colors">
+              重新開始
+            </button>
+          </div>
+        </div>
+
+        <!-- 遊戲二：套圈圈 -->
+        <div class="rounded-3xl bg-washi border border-ink/10 shadow-md p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">⭕</span>
+                <h3 data-i18n="game.ring.title" class="font-serif font-bold text-xl sm:text-2xl text-indigoDeep">
+                  夜市套圈圈
+                </h3>
+              </div>
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
+                <span class="px-3 py-1 rounded-full bg-indigoDeep/10 text-indigoDeep">
+                  <span data-i18n="game.ringsLeft">圈數</span>: <span id="ring-left">5</span>
+                </span>
+                <span class="px-3 py-1 rounded-full bg-vermilion/10 text-vermilion">
+                  <span data-i18n="game.score">分數</span>: <span id="ring-score">0</span>
+                </span>
+              </div>
+            </div>
+            <p data-i18n="game.ring.desc" class="text-sm text-ink/75 mb-4">
+              觀察移動中的力道條，按下「投擲圈圈」套中祭典獎品（鳳梨酥、達摩、燈籠、招財貓）。
+            </p>
+
+            <!-- 套圈圈場地 -->
+            <div class="rounded-2xl bg-white border border-ink/10 p-4 space-y-4">
+              <div id="ring-prizes" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+              <!-- 力道條 -->
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-ink/70 mb-1.5">
+                  <span data-i18n="game.ring.meter">投擲力道條</span>
+                  <span id="ring-target-hint" data-i18n="game.ring.hint">對準目標區間按下投擲</span>
+                </div>
+                <div class="relative h-6 rounded-full bg-ink/10 overflow-hidden border border-ink/15">
+                  <div class="absolute inset-y-0 left-[12%] w-[20%] bg-matcha/35"></div>
+                  <div class="absolute inset-y-0 left-[36%] w-[20%] bg-goldLeaf/45"></div>
+                  <div class="absolute inset-y-0 left-[60%] w-[18%] bg-vermilion/35"></div>
+                  <div class="absolute inset-y-0 left-[82%] w-[14%] bg-indigoDeep/35"></div>
+                  <div id="ring-cursor" class="absolute top-0 bottom-0 w-2 bg-ink rounded-full shadow" style="left: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  id="ring-throw-btn"
+                  onclick="throwRing()"
+                  data-i18n="game.ring.throw"
+                  class="flex-1 min-w-[140px] py-3 rounded-xl bg-indigoDeep hover:bg-vermilion text-white font-semibold transition-colors"
+                >
+                  投擲圈圈
+                </button>
+                <button
+                  type="button"
+                  onclick="resetRingGame()"
+                  data-i18n="game.restart"
+                  class="px-4 py-3 rounded-xl border border-ink/20 text-sm font-semibold text-ink/75 hover:bg-ink/5 transition-colors"
+                >
+                  重新開始
+                </button>
+              </div>
+
+              <div id="ring-log" class="rounded-xl bg-washi border border-ink/10 px-3.5 py-2.5 text-sm text-indigoDeep font-medium"></div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between text-xs text-ink/65">
+            <span id="ring-best"></span>
+            <span data-i18n="game.ring.tip">小提醒：累計 50 分以上可自動獲得「屋台與夜市大道」集章！</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互動體驗區：御神籤 + 數位集章進度 -->
+  <section id="interactive" class="py-16 sm:py-24 bg-indigoDeep text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- 互動御神籤 -->
+      <div class="lg:col-span-7 rounded-3xl bg-white/10 border border-white/15 p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-goldLeaf/20 text-goldLeaf text-xs font-semibold mb-4">
+            <span>🎋</span>
+            <span data-i18n="omikuji.badge">互動體驗・日台雙語御神籤</span>
+          </div>
+          <h3 data-i18n="omikuji.title" class="font-serif font-bold text-2xl sm:text-3xl">
+            抽一支今天的旅人運勢
+          </h3>
+          <p data-i18n="omikuji.desc" class="mt-2 text-white/80 text-sm sm:text-base">
+            結合日本神社御神籤與台灣好運籤詩，看看今天最適合哪一種祭典美食與文化體驗。
+          </p>
+
+          <div id="omikuji-card" class="mt-6 rounded-2xl bg-washi text-ink p-6 border-2 border-goldLeaf/70 shadow-inner">
+            <div class="flex items-center justify-between border-b border-ink/10 pb-3">
+              <span id="omikuji-rank" class="font-serif font-extrabold text-2xl text-vermilion">大吉</span>
+              <span id="omikuji-tag" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigoDeep/10 text-indigoDeep">
+                🏮 燈火好緣
+              </span>
+            </div>
+            <p id="omikuji-poem" class="mt-4 font-serif text-lg text-ink leading-relaxed">
+              山海相逢春風起，茶香與鼓聲皆成詩。
+            </p>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div class="rounded-xl bg-ink/5 p-3">
+                <div class="text-xs text-ink/60" data-i18n="omikuji.foodLabel">開運美食</div>
+                <div id="omikuji-food" class="font-semibold text-indigoDeep mt-0.5">章魚燒 × 鳳梨酥</div>
+              </div>
+              <div class="rounded-xl bg-ink/5 p-3">
+                <div class="text-xs text-ink/60" data-i18n="omikuji.spotLabel">推薦展區</div>
+                <div id="omikuji-spot" class="font-semibold text-indigoDeep mt-0.5">屋台與夜市大道</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="drawOmikuji()"
+            data-i18n="omikuji.button"
+            class="px-6 py-3 rounded-full bg-vermilion hover:bg-[#b23322] text-white font-semibold shadow-md transition-all"
+          >
+            搖籤抽運勢
+          </button>
+          <span id="omikuji-count" class="text-xs sm:text-sm text-white/75"></span>
+        </div>
+      </div>
+
+      <!-- 數位集章卡 -->
+      <div class="lg:col-span-5 rounded-3xl bg-white text-ink p-6 sm:p-8 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-vermilion" data-i18n="stamp.tag">STAMP RALLY</span>
+            <span id="stamp-counter" class="text-sm font-bold text-indigoDeep">0 / 4</span>
+          </div>
+          <h3 data-i18n="stamp.title" class="font-serif font-bold text-2xl text-indigoDeep mt-1">
+            數位集章護照
+          </h3>
+          <p data-i18n="stamp.desc" class="mt-2 text-sm text-ink/75">
+            在上方「特色展區」點擊印章或直接於下方蓋章，集滿即可領取限定兌換碼。
+          </p>
+
+          <div class="mt-5 w-full h-3 rounded-full bg-ink/10 overflow-hidden">
+            <div id="stamp-progress" class="h-full bg-vermilion transition-all duration-500" style="width: 0%;"></div>
+          </div>
+
+          <div id="stamp-slots" class="mt-5 grid grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-ink/10">
+          <div id="stamp-reward" class="rounded-2xl bg-washi border border-goldLeaf/50 p-4 text-sm text-ink/80"></div>
+          <button
+            type="button"
+            onclick="resetStamps()"
+            data-i18n="stamp.reset"
+            class="mt-3 w-full py-2.5 rounded-xl border border-ink/15 text-xs font-semibold text-ink/70 hover:bg-ink/5 transition-colors"
+          >
+            重設集章進度
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交通資訊 -->
+  <section id="access" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="rounded-3xl bg-white border border-ink/10 shadow-sm p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="text-vermilion font-semibold text-sm tracking-widest uppercase" data-i18n="access.tag">ACCESS</span>
+        <h2 data-i18n="access.title" class="font-serif font-bold text-2xl sm:text-3xl text-indigoDeep">
+          會場交通與開放時間
+        </h2>
+        <p data-i18n="access.address" class="text-ink/80 text-sm sm:text-base">
+          台北市中正區八德路一段1號（華山1914文化創意產業園區・中央藝文公園）
+        </p>
+        <ul class="space-y-2 text-sm text-ink/80">
+          <li data-i18n="access.mrt1">• 捷運板南線「忠孝新生站」1號出口，步行約 3 分鐘</li>
+          <li data-i18n="access.mrt2">• 捷運板南線「善導寺站」6號出口，步行約 5 分鐘</li>
+          <li data-i18n="access.hours">• 開放時間：11:00 – 21:00（最後入場 20:30）</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-5 rounded-2xl bg-indigoDeep/5 border border-indigoDeep/15 p-6 text-center space-y-3">
+        <div class="text-3xl">🗺️</div>
+        <div class="font-serif font-bold text-lg text-indigoDeep" data-i18n="access.guideTitle">雙語服務台支援</div>
+        <p class="text-sm text-ink/75" data-i18n="access.guideDesc">
+          現場設有中文／日文志工諮詢站、行動電源租借與無障礙引導動線。
+        </p>
+        <button
+          type="button"
+          onclick="openModal()"
+          data-i18n="hero.primaryCta"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-vermilion text-white text-sm font-semibold hover:bg-[#b23322] transition-colors"
+        >
+          立即免費預約入場
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="bg-ink text-white/80 py-10 text-center text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div data-i18n="footer.copy">© 2026 日台文化祭籌備委員會. All rights reserved.</div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="setLanguage('zh')" class="hover:text-goldLeaf transition-colors">繁體中文</button>
+        <span>/</span>
+        <button type="button" onclick="setLanguage('ja')" class="hover:text-goldLeaf transition-colors">日本語</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 免費索票 Modal -->
+  <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-3xl bg-washi text-ink p-6 sm:p-8 shadow-2xl border border-ink/10 relative">
+      <button
+        type="button"
+        onclick="closeModal()"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-ink/5 hover:bg-ink/10 flex items-center justify-center text-ink/70"
+      >
+        ✕
+      </button>
+
+      <h3 data-i18n="modal.title" class="font-serif font-bold text-2xl text-indigoDeep">免費入場預約</h3>
+      <p data-i18n="modal.desc" class="mt-1.5 text-sm text-ink/70">
+        填寫基本資訊即可取得電子入場憑證（示範體驗，不會寄送真實帳單）。
+      </p>
+
+      <form id="ticket-form" onsubmit="handleTicketSubmit(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-ink/75 mb-1" data-i18n="modal.nameLabel">姓名 / お名前</label>
+          <input
+            type="text"
+            required
+            id="ticket-name"
+            class="w-full rounded-xl border border-ink/20 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-vermilion"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-ink/75 mb-1" data-i18n="modal.emailLabel">電子信箱 / メール</label>
+          <input
+            type="email"
+            required
+            id="ticket-email"
+            class="w-full rounded-xl border border-ink/20 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-vermilion"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-ink/75 mb-1" data-i18n="modal.dayLabel">預計參加日期</label>
+          <select id="ticket-day" class="w-full rounded-xl border border-ink/20 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-vermilion">
+            <option value="day1" data-i18n="schedule.day1">10/24 (六)</option>
+            <option value="day2" data-i18n="schedule.day2">10/25 (日)</option>
+            <option value="both" data-i18n="modal.bothDays">兩日皆參加</option>
+          </select>
+        </div>
+        <button
+          type="submit"
+          data-i18n="modal.submit"
+          class="w-full py-3 rounded-xl bg-vermilion hover:bg-[#b23322] text-white font-semibold transition-colors"
+        >
+          確認預約
+        </button>
+      </form>
+
+      <div id="ticket-feedback" class="hidden mt-4 rounded-2xl bg-matcha/15 border border-matcha/40 p-4 text-sm text-indigoDeep font-medium"></div>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast（取代 alert） -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-2xl bg-indigoDeep text-white px-4 py-3 text-sm shadow-xl border border-goldLeaf/40"></div>
+
+  <script>
+    // 雙語字典資料
+    const I18N = {
+      zh: {
+        pageTitle: '日台文化祭 | 日台文化交流祭 2026',
+        brandTitle: '日台文化祭',
+        brandSub: 'TAIWAN × JAPAN',
+        'nav.about': '關於祭典',
+        'nav.schedule': '節目時刻',
+        'nav.zones': '特色展區',
+        'nav.games': '祭典遊戲',
+        'nav.access': '交通資訊',
+        'cta.reserve': '免費索票',
+        'hero.badge': '2026 台北華山・雙城文化交流祭',
+        'hero.title': '燈火相連・跨越海峽的日台文化祭',
+        'hero.subtitle': '從職人手作、街頭屋台、傳統音樂到當代影像，一場同時感受台灣熱情與日本美學的週末盛會。',
+        'hero.primaryCta': '立即免費預約入場',
+        'hero.secondaryCta': '查看演出時刻表',
+        'meta.dateLabel': '日期',
+        'meta.dateValue': '2026年10月24日 – 10月25日',
+        'meta.venueLabel': '地點',
+        'meta.venueValue': '華山1914文化創意產業園區',
+        'meta.ticketLabel': '票價',
+        'meta.ticketValue': '免費入場（建議事前預約）',
+        'about.tag': 'ABOUT FESTIVAL',
+        'about.title': '以味蕾、聲響與工藝，對話彼此的日常',
+        'about.desc1': '日台文化祭匯集來自台灣與日本的獨立品牌、地方觀光協會與表演團隊。無論你是第一次造訪的旅人，或是在異鄉生活的居民，都能在這裡找到熟悉的溫度與驚喜。',
+        'about.desc2': '全場提供雙語導覽與多語言市集標示，讓交流沒有門檻，每一場對談都成為跨文化的記憶。',
+        'about.card1': '台灣夜市與茶席',
+        'about.card2': '日本屋台與工藝',
+        'schedule.tag': 'STAGE SCHEDULE',
+        'schedule.title': '主舞台節目時刻表',
+        'schedule.day1': '10/24 (六)',
+        'schedule.day2': '10/25 (日)',
+        'zones.tag': 'FEATURED ZONES',
+        'zones.title': '四大文化探索展區',
+        'zones.subtitle': '點擊展區卡片可完成數位集章，集滿 4 個印章即可解鎖祭典限定紀念徽章兌換提示。',
+        'games.tag': 'FESTIVAL ARCADE',
+        'games.title': '文化祭經典遊戲攤位',
+        'games.subtitle': '在限時挑戰中體驗撈金魚與套圈圈，累積分數還能順便解鎖數位集章印章！',
+        'game.time': '時間',
+        'game.score': '分數',
+        'game.ringsLeft': '圈數',
+        'game.start': '開始遊戲',
+        'game.restart': '重新開始',
+        'game.goldfish.title': '撈金魚挑戰',
+        'game.goldfish.desc': '點擊游動中的金魚撈取！紅白金魚 +10 分、黑出目金魚 +25 分，巨大稀有魚 +200000 分。',
+        'game.goldfish.ready': '準備好紙網了嗎？',
+        'game.goldfish.done': '時間到！本次得分：{score} 分',
+        'game.goldfish.best': '最高紀錄：{score} 分',
+        'game.ring.title': '夜市套圈圈',
+        'game.ring.desc': '觀察移動中的力道條，按下「投擲圈圈」套中祭典獎品（鳳梨酥、達摩、燈籠、招財貓）。',
+        'game.ring.meter': '投擲力道條',
+        'game.ring.hint': '對準目標區間按下投擲',
+        'game.ring.throw': '投擲圈圈',
+        'game.ring.tip': '小提醒：累計 50 分以上可自動獲得「屋台與夜市大道」集章！',
+        'game.ring.ready': '還有 5 個圈圈，準備好就投擲吧！',
+        'game.ring.hit': '套中了「{prize}」！獲得 +{pts} 分',
+        'game.ring.miss': '差一點沒套中，再試一次！',
+        'game.ring.over': '回合結束！總分 {score} 分，按「重新開始」再挑戰。',
+        'game.ring.best': '最高紀錄：{score} 分',
+        'omikuji.badge': '互動體驗・日台雙語御神籤',
+        'omikuji.title': '抽一支今天的旅人運勢',
+        'omikuji.desc': '結合日本神社御神籤與台灣好運籤詩，看看今天最適合哪一種祭典美食與文化體驗。',
+        'omikuji.foodLabel': '開運美食',
+        'omikuji.spotLabel': '推薦展區',
+        'omikuji.button': '搖籤抽運勢',
+        'omikuji.countPrefix': '本次已抽籤：',
+        'stamp.tag': 'STAMP RALLY',
+        'stamp.title': '數位集章護照',
+        'stamp.desc': '在上方「特色展區」點擊印章或直接於下方蓋章，集滿即可領取限定兌換碼。',
+        'stamp.reset': '重設集章進度',
+        'stamp.done': '🎉 集滿 4 枚印章！憑兌換碼 TAIWAN-JAPAN-2026 至服務台領取紀念徽章。',
+        'stamp.pending': '還差 {n} 枚印章即可解鎖限定紀念徽章。',
+        'access.tag': 'ACCESS',
+        'access.title': '會場交通與開放時間',
+        'access.address': '台北市中正區八德路一段1號（華山1914文化創意產業園區・中央藝文公園）',
+        'access.mrt1': '• 捷運板南線「忠孝新生站」1號出口，步行約 3 分鐘',
+        'access.mrt2': '• 捷運板南線「善導寺站」6號出口，步行約 5 分鐘',
+        'access.hours': '• 開放時間：11:00 – 21:00（最後入場 20:30）',
+        'access.guideTitle': '雙語服務台支援',
+        'access.guideDesc': '現場設有中文／日文志工諮詢站、行動電源租借與無障礙引導動線。',
+        'footer.copy': '© 2026 日台文化祭籌備委員會. All rights reserved.',
+        'modal.title': '免費入場預約',
+        'modal.desc': '填寫基本資訊即可取得電子入場憑證（示範體驗，不會寄送真實帳單）。',
+        'modal.nameLabel': '姓名 / お名前',
+        'modal.emailLabel': '電子信箱 / メール',
+        'modal.dayLabel': '預計參加日期',
+        'modal.bothDays': '兩日皆參加',
+        'modal.submit': '確認預約',
+        'modal.success': '預約完成！已為 {name} 產生示範入場序號：FEST-2026-88',
+        'toast.stamped': '已蓋章：{zone}',
+        'toast.reset': '已重設集章進度'
+      },
+      ja: {
+        pageTitle: '日台文化祭 | 日台文化交流祭 2026',
+        brandTitle: '日台文化祭',
+        brandSub: 'TAIWAN × JAPAN',
+        'nav.about': '祭典について',
+        'nav.schedule': 'ステージ予定',
+        'nav.zones': '注目エリア',
+        'nav.games': '縁日ゲーム',
+        'nav.access': 'アクセス',
+        'cta.reserve': '無料チケット',
+        'hero.badge': '2026 台北華山・日台カルチャー交流フェス',
+        'hero.title': '灯りでつながる・海峡を越える日台文化祭',
+        'hero.subtitle': 'クラフト、屋台グルメ、伝統音楽から現代映像まで。台湾の熱量と日本の美意識を味わう週末。',
+        'hero.primaryCta': '無料で来場予約する',
+        'hero.secondaryCta': 'タイムテーブルを見る',
+        'meta.dateLabel': '日程',
+        'meta.dateValue': '2026年10月24日 – 10月25日',
+        'meta.venueLabel': '会場',
+        'meta.venueValue': '華山1914文創園区',
+        'meta.ticketLabel': '入場料',
+        'meta.ticketValue': '入場無料（事前予約推奨）',
+        'about.tag': 'ABOUT FESTIVAL',
+        'about.title': '味覚・音・工芸で交差する、ふたつの日常',
+        'about.desc1': '台湾と日本のインディーズブランド、自治体観光ブース、パフォーマンス集団が集結。旅人も現地在住の方も、新しい発見と温かさに包まれます。',
+        'about.desc2': '会場内の案内や屋台表示は日台バイリンガル対応。言葉の壁を越えて交流を楽しめます。',
+        'about.card1': '台湾夜市と茶席',
+        'about.card2': '日本屋台と工芸',
+        'schedule.tag': 'STAGE SCHEDULE',
+        'schedule.title': 'メインステージ・タイムテーブル',
+        'schedule.day1': '10/24 (土)',
+        'schedule.day2': '10/25 (日)',
+        'zones.tag': 'FEATURED ZONES',
+        'zones.title': '4つの文化体験エリア',
+        'zones.subtitle': 'エリアカードをタップしてデジタルスタンプを獲得。4つ集めると限定バッジの案内が表示されます。',
+        'games.tag': 'FESTIVAL ARCADE',
+        'games.title': '縁日クラシックゲーム屋台',
+        'games.subtitle': '金魚すくいと輪投げに挑戦してスコアを稼ぎ、デジタルスタンプも解放しましょう！',
+        'game.time': '残り',
+        'game.score': 'スコア',
+        'game.ringsLeft': '残り',
+        'game.start': 'スタート',
+        'game.restart': 'やり直す',
+        'game.goldfish.title': '金魚すくいチャレンジ',
+        'game.goldfish.desc': '泳ぐ金魚をタップ！赤白+10点、出目金+25点、巨大レア魚+200000点。',
+        'game.goldfish.ready': 'ポイの準備はいいですか？',
+        'game.goldfish.done': 'タイムアップ！スコア：{score} 点',
+        'game.goldfish.best': 'ベストスコア：{score} 点',
+        'game.ring.title': '屋台輪投げ',
+        'game.ring.desc': '動くゲージを狙って「輪を投げる」を押そう！景品をゲットして高得点へ。',
+        'game.ring.meter': 'パワーゲージ',
+        'game.ring.hint': '景品ゾーンに合わせて投げる',
+        'game.ring.throw': '輪を投げる',
+        'game.ring.tip': 'ヒント：50点以上で「屋台・夜市ストリート」スタンプ獲得！',
+        'game.ring.ready': 'あと5投！狙いを定めて投げよう。',
+        'game.ring.hit': '「{prize}」に命中！+{pts} 点',
+        'game.ring.miss': '惜しい！はずれてしまった…',
+        'game.ring.over': '終了！合計 {score} 点。「やり直す」でもう一度。',
+        'game.ring.best': 'ベストスコア：{score} 点',
+        'omikuji.badge': 'インタラクティブ・日台おみくじ',
+        'omikuji.title': '今日の旅人運勢を引く',
+        'omikuji.desc': '神社のおみくじと台湾の開運フレーズを融合。今日おすすめのグルメとエリアをチェック。',
+        'omikuji.foodLabel': '開運グルメ',
+        'omikuji.spotLabel': 'おすすめエリア',
+        'omikuji.button': 'おみくじを引く',
+        'omikuji.countPrefix': '引いた回数：',
+        'stamp.tag': 'STAMP RALLY',
+        'stamp.title': 'デジタルスタンプ帳',
+        'stamp.desc': '上の「注目エリア」または下の枠をタップしてスタンプを押しましょう。',
+        'stamp.reset': 'スタンプをリセット',
+        'stamp.done': '🎉 4つ達成！コード TAIWAN-JAPAN-2026 を案内所で提示してください。',
+        'stamp.pending': '限定バッジ解放まであと {n} 個です。',
+        'access.tag': 'ACCESS',
+        'access.title': 'アクセス・開催時間',
+        'access.address': '台北市中正区八徳路一段1号（華山1914文創園区・中央芸文公園）',
+        'access.mrt1': '• MRT板南線「忠孝新生駅」1番出口より徒歩約3分',
+        'access.mrt2': '• MRT板南線「善導寺駅」6番出口より徒歩約5分',
+        'access.hours': '• 営業時間：11:00 – 21:00（最終入場 20:30）',
+        'access.guideTitle': 'バイリンガル案内デスク',
+        'access.guideDesc': '日本語・中国語スタッフ常駐、モバイルバッテリー貸出、バリアフリー導線を完備。',
+        'footer.copy': '© 2026 日台文化祭実行委員会. All rights reserved.',
+        'modal.title': '無料来場予約',
+        'modal.desc': '入力するとデモ用の入場コードが発行されます（実際の請求は発生しません）。',
+        'modal.nameLabel': 'お名前 / 姓名',
+        'modal.emailLabel': 'メール / 電子信箱',
+        'modal.dayLabel': '来場予定日',
+        'modal.bothDays': '両日参加',
+        'modal.submit': '予約を確定',
+        'modal.success': '予約完了！{name} 様のデモ整理番号：FEST-2026-88',
+        'toast.stamped': 'スタンプ獲得：{zone}',
+        'toast.reset': 'スタンプをリセットしました'
+      }
+    };
+
+    const SCHEDULE_DATA = {
+      day1: [
+        { time: '12:00', zh: '開幕太鼓 × 祥獅獻瑞', ja: 'オープニング和太鼓 × 獅子舞', tagZh: '傳統演出', tagJa: '伝統芸能' },
+        { time: '14:30', zh: '台日獨立民謠對談與演出', ja: '日台インディーズ弾き語りセッション', tagZh: '音樂交流', tagJa: '音楽ライブ' },
+        { time: '17:00', zh: '清酒與高山茶風味講座', ja: '日本酒×台湾高山茶ペアリング', tagZh: '飲食文化', tagJa: 'フード＆ドリンク' },
+        { time: '19:30', zh: '千燈夜巡・投影光雕秀', ja: 'ランタンナイト＆プロジェクション', tagZh: '夜間亮點', tagJa: 'ナイト演出' }
+      ],
+      day2: [
+        { time: '12:30', zh: '阿波舞與台灣原民歌謠共演', ja: '阿波踊り×台湾原住民ソングコラボ', tagZh: '跨界舞踊', tagJa: 'ダンスコラボ' },
+        { time: '15:00', zh: '職人對談：陶藝、漆器與茶具', ja: '職人トーク：陶芸・漆器・茶器', tagZh: '工藝設計', tagJa: 'クラフト' },
+        { time: '17:30', zh: '城市映像短片放映會', ja: '日台ショートフィルム上映会', tagZh: '影像藝術', tagJa: 'シネマ' },
+        { time: '19:30', zh: '閉幕大合唱與燈籠祈願', ja: 'フィナーレ合唱＆灯籠セレモニー', tagZh: '閉幕式', tagJa: 'フィナーレ' }
+      ]
+    };
+
+    const ZONES_DATA = [
+      { id: 'yatai', icon: '🍢', zhTitle: '屋台與夜市大道', jaTitle: '屋台・夜市ストリート', zhDesc: '炭火串燒、刈包、滷味與現煮奶茶齊聚。', jaDesc: '焼鳥・たこ焼き・ルーロー飯など屋台グルメが集結。' },
+      { id: 'craft', icon: '🏺', zhTitle: '工藝與器物市集', jaTitle: '工芸・器マーケット', zhDesc: '鶯歌陶瓷、京都漆器與手工織品現場展售。', jaDesc: '陶芸・漆器・テキスタイルなど日台クラフトを展示。' },
+      { id: 'tea', icon: '🍵', zhTitle: '茶席與酒藏沙龍', jaTitle: '茶席・酒蔵サロン', zhDesc: '體驗手沖烏龍與地方酒造試飲交流。', jaDesc: '台湾茶の淹れ方体験と地酒テイスティング。' },
+      { id: 'retro', icon: '🏮', zhTitle: '昭和 × 復古攝影棚', jaTitle: 'レトロフォトブース', zhDesc: '換上浴衣或復古配件，拍下雙城記憶。', jaDesc: '浴衣やレトロ小物で記念撮影できるフォトスポット。' }
+    ];
+
+    const OMIKUJI_DATA = [
+      {
+        rankZh: '大吉', rankJa: '大吉',
+        tagZh: '🏮 燈火好緣', tagJa: '🏮 灯りのご縁',
+        poemZh: '山海相逢春風起，茶香與鼓聲皆成詩。',
+        poemJa: '山と海が交わる風、お茶と太鼓が心を結ぶ。',
+        foodZh: '章魚燒 × 鳳梨酥', foodJa: 'たこ焼き × パイナップルケーキ',
+        spotZh: '屋台與夜市大道', spotJa: '屋台・夜市ストリート'
+      },
+      {
+        rankZh: '中吉', rankJa: '中吉',
+        tagZh: '🍵 靜心雅韻', tagJa: '🍵 静かな余韻',
+        poemZh: '一盞清茶酬知己，器物溫潤映初心。',
+        poemJa: '一服の茶が心を整え、器に季節が映る。',
+        foodZh: '抹茶霜淇淋 × 珍珠紅茶', foodJa: '抹茶ソフト × タピオカ紅茶',
+        spotZh: '茶席與酒藏沙龍', spotJa: '茶席・酒蔵サロン'
+      },
+      {
+        rankZh: '吉', rankJa: '吉',
+        tagZh: '✨ 創作靈感', tagJa: '✨ ひらめき',
+        poemZh: '巧手雕琢千秋藝，笑語聲中萬象新。',
+        poemJa: '手仕事の技と笑顔が、新しい旅をひらく。',
+        foodZh: '日式炒麵 × 鹽酥雞', foodJa: 'ソース焼きそば × 台湾唐揚げ',
+        spotZh: '工藝與器物市集', spotJa: '工芸・器マーケット'
+      }
+    ];
+
+    let currentLang = 'zh';
+    let currentDay = 'day1';
+    let drawCount = 0;
+    const stampedZones = new Set();
+
+    // 撈金魚遊戲狀態
+    let gfRunning = false;
+    let gfTimeLeft = 20;
+    let gfScore = 0;
+    let gfBest = 0;
+    let gfEntities = [];
+    let gfTimerId = null;
+    let gfRafId = null;
+    let gfRipples = [];
+    let gfPopups = [];
+
+    // 套圈圈遊戲狀態
+    const RING_PRIZES = [
+      { id: 'pineapple', icon: '🍍', zh: '鳳梨酥', ja: 'パイナップルケーキ', pts: 15, min: 12, max: 32 },
+      { id: 'daruma', icon: '🎎', zh: '達摩', ja: 'だるま', pts: 25, min: 36, max: 56 },
+      { id: 'lantern', icon: '🏮', zh: '燈籠', ja: '提灯', pts: 20, min: 60, max: 78 },
+      { id: 'neko', icon: '🐱', zh: '招財貓', ja: '招き猫', pts: 35, min: 82, max: 96 }
+    ];
+    let ringLeft = 5;
+    let ringScore = 0;
+    let ringBest = 0;
+    let ringPos = 0;
+    let ringDir = 1;
+    let ringActive = true;
+    let ringRafId = null;
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'ja' ? 'ja' : 'zh-Hant';
+      const dict = I18N[lang];
+      document.title = dict.pageTitle;
+
+      // 更新切換按鈕樣式
+      const btnZh = document.getElementById('btn-zh');
+      const btnJa = document.getElementById('btn-ja');
+      if (lang === 'zh') {
+        btnZh.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition-all bg-vermilion text-white shadow-sm';
+        btnJa.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition-all text-ink/70 hover:text-ink';
+      } else {
+        btnJa.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition-all bg-vermilion text-white shadow-sm';
+        btnZh.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition-all text-ink/70 hover:text-ink';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      renderSchedule();
+      renderZones();
+      renderStamps();
+      updateOmikujiCountText();
+      renderRingPrizes();
+      updateGameLabels();
+    }
+
+    function setScheduleDay(day) {
+      currentDay = day;
+      const d1 = document.getElementById('day-1-btn');
+      const d2 = document.getElementById('day-2-btn');
+      if (day === 'day1') {
+        d1.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-indigoDeep text-white transition-all';
+        d2.className = 'px-4 py-2 rounded-full text-sm font-semibold text-ink/70 hover:text-ink transition-all';
+      } else {
+        d2.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-indigoDeep text-white transition-all';
+        d1.className = 'px-4 py-2 rounded-full text-sm font-semibold text-ink/70 hover:text-ink transition-all';
+      }
+      renderSchedule();
+    }
+
+    function renderSchedule() {
+      const container = document.getElementById('schedule-list');
+      const items = SCHEDULE_DATA[currentDay] || [];
+      container.innerHTML = items.map((item) => `
+        <div class="rounded-2xl bg-washi border border-ink/10 p-5 flex items-center justify-between gap-4 shadow-sm">
+          <div class="flex items-center gap-4">
+            <span class="px-3 py-1.5 rounded-xl bg-vermilion/10 text-vermilion font-mono font-bold text-sm shrink-0">
+              ${item.time}
+            </span>
+            <div>
+              <div class="font-semibold text-indigoDeep text-base">
+                ${currentLang === 'zh' ? item.zh : item.ja}
+              </div>
+              <div class="text-xs text-ink/60 mt-0.5">
+                ${currentLang === 'zh' ? item.tagZh : item.tagJa}
+              </div>
+            </div>
+          </div>
+          <span class="text-goldLeaf text-lg">🏮</span>
+        </div>
+      `).join('');
+    }
+
+    function renderZones() {
+      const grid = document.getElementById('zones-grid');
+      grid.innerHTML = ZONES_DATA.map((zone) => {
+        const isStamped = stampedZones.has(zone.id);
+        const title = currentLang === 'zh' ? zone.zhTitle : zone.jaTitle;
+        const desc = currentLang === 'zh' ? zone.zhDesc : zone.jaDesc;
+        return `
+          <button
+            type="button"
+            onclick="toggleStamp('${zone.id}')"
+            class="text-left rounded-2xl bg-white border ${isStamped ? 'border-vermilion ring-2 ring-vermilion/20' : 'border-ink/10'} p-5 shadow-sm hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-3xl">${zone.icon}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isStamped ? 'bg-vermilion text-white' : 'bg-ink/5 text-ink/60'}">
+                  ${isStamped ? (currentLang === 'zh' ? '已集章 ✓' : '済 ✓') : (currentLang === 'zh' ? '點擊蓋章' : '押す')}
+                </span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-indigoDeep mt-4">${title}</h3>
+              <p class="mt-1.5 text-sm text-ink/75 leading-relaxed">${desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleStamp(zoneId) {
+      const zone = ZONES_DATA.find((z) => z.id === zoneId);
+      if (!zone) return;
+      stampedZones.add(zoneId);
+      const label = currentLang === 'zh' ? zone.zhTitle : zone.jaTitle;
+      showToast(I18N[currentLang]['toast.stamped'].replace('{zone}', label));
+      renderZones();
+      renderStamps();
+    }
+
+    function resetStamps() {
+      stampedZones.clear();
+      showToast(I18N[currentLang]['toast.reset']);
+      renderZones();
+      renderStamps();
+    }
+
+    function renderStamps() {
+      const total = ZONES_DATA.length;
+      const count = stampedZones.size;
+      document.getElementById('stamp-counter').textContent = `${count} / ${total}`;
+      document.getElementById('stamp-progress').style.width = `${(count / total) * 100}%`;
+
+      const slots = document.getElementById('stamp-slots');
+      slots.innerHTML = ZONES_DATA.map((zone) => {
+        const active = stampedZones.has(zone.id);
+        const title = currentLang === 'zh' ? zone.zhTitle : zone.jaTitle;
+        return `
+          <button
+            type="button"
+            onclick="toggleStamp('${zone.id}')"
+            class="rounded-xl border p-3 text-left transition-all ${active ? 'bg-vermilion/10 border-vermilion text-vermilion' : 'bg-washi border-ink/10 text-ink/65'}"
+          >
+            <div class="text-lg">${active ? '💮' : zone.icon}</div>
+            <div class="text-xs font-semibold mt-1 truncate">${title}</div>
+          </button>
+        `;
+      }).join('');
+
+      const rewardEl = document.getElementById('stamp-reward');
+      const dict = I18N[currentLang];
+      if (count === total) {
+        rewardEl.textContent = dict['stamp.done'];
+      } else {
+        rewardEl.textContent = dict['stamp.pending'].replace('{n}', String(total - count));
+      }
+    }
+
+    function drawOmikuji() {
+      const pick = OMIKUJI_DATA[Math.floor(Math.random() * OMIKUJI_DATA.length)];
+      const isZh = currentLang === 'zh';
+      document.getElementById('omikuji-rank').textContent = isZh ? pick.rankZh : pick.rankJa;
+      document.getElementById('omikuji-tag').textContent = isZh ? pick.tagZh : pick.tagJa;
+      document.getElementById('omikuji-poem').textContent = isZh ? pick.poemZh : pick.poemJa;
+      document.getElementById('omikuji-food').textContent = isZh ? pick.foodZh : pick.foodJa;
+      document.getElementById('omikuji-spot').textContent = isZh ? pick.spotZh : pick.spotJa;
+
+      drawCount += 1;
+      updateOmikujiCountText();
+    }
+
+    function updateOmikujiCountText() {
+      const el = document.getElementById('omikuji-count');
+      el.textContent = `${I18N[currentLang]['omikuji.countPrefix']}${drawCount}`;
+    }
+
+    function updateGameLabels() {
+      const dict = I18N[currentLang];
+      document.getElementById('gf-best').textContent = dict['game.goldfish.best'].replace('{score}', String(gfBest));
+      document.getElementById('ring-best').textContent = dict['game.ring.best'].replace('{score}', String(ringBest));
+      if (ringLeft === 5 && ringScore === 0) {
+        document.getElementById('ring-log').textContent = dict['game.ring.ready'];
+      }
+    }
+
+    // --- 撈金魚邏輯 ---
+    function resizeGoldfishCanvas() {
+      const canvas = document.getElementById('goldfish-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width));
+      canvas.height = Math.max(1, Math.floor(rect.height));
+    }
+
+    function spawnGoldfishEntities(canvas) {
+      const list = [];
+      for (let i = 0; i < 9; i++) {
+        const isRareGiant = i === 0 || i === 5;
+        const isDemekin = !isRareGiant && i % 4 === 2;
+        const radius = isRareGiant ? 42 : 24;
+        const baseSpeed = isRareGiant ? 0.65 : (Math.random() * 1.8 + 0.8);
+        list.push({
+          x: Math.random() * (canvas.width - radius * 2 - 20) + radius + 10,
+          y: Math.random() * (canvas.height - radius * 2 - 20) + radius + 10,
+          vx: baseSpeed * (Math.random() < 0.5 ? -1 : 1),
+          vy: (isRareGiant ? 0.35 : Math.random() * 1.1 + 0.4) * (Math.random() < 0.5 ? -1 : 1),
+          type: isRareGiant ? 'giant' : (isDemekin ? 'demekin' : 'gold'),
+          pts: isRareGiant ? 200000 : (isDemekin ? 25 : 10),
+          radius,
+          scale: isRareGiant ? 1.85 : 1,
+          rareVariant: i === 0 ? 'kohaku' : 'gold_dragon'
+        });
+      }
+      return list;
+    }
+
+    function startGoldfishGame() {
+      resizeGoldfishCanvas();
+      const canvas = document.getElementById('goldfish-canvas');
+      gfRunning = true;
+      gfTimeLeft = 20;
+      gfScore = 0;
+      gfEntities = spawnGoldfishEntities(canvas);
+      gfRipples = [];
+      gfPopups = [];
+
+      document.getElementById('gf-time').textContent = String(gfTimeLeft);
+      document.getElementById('gf-score').textContent = '0';
+      document.getElementById('gf-overlay').classList.add('hidden');
+
+      clearInterval(gfTimerId);
+      cancelAnimationFrame(gfRafId);
+
+      gfTimerId = setInterval(() => {
+        gfTimeLeft -= 1;
+        document.getElementById('gf-time').textContent = String(Math.max(0, gfTimeLeft));
+        if (gfTimeLeft <= 0) {
+          finishGoldfishGame();
+        }
+      }, 1000);
+
+      const loop = () => {
+        if (!gfRunning) return;
+        updateAndDrawGoldfish(canvas);
+        gfRafId = requestAnimationFrame(loop);
+      };
+      loop();
+    }
+
+    function finishGoldfishGame() {
+      gfRunning = false;
+      clearInterval(gfTimerId);
+      cancelAnimationFrame(gfRafId);
+      if (gfScore > gfBest) gfBest = gfScore;
+      if (gfScore >= 50) {
+        stampedZones.add('retro');
+        renderZones();
+        renderStamps();
+      }
+      updateGameLabels();
+      const overlay = document.getElementById('gf-overlay');
+      document.getElementById('gf-status').textContent = I18N[currentLang]['game.goldfish.done'].replace('{score}', String(gfScore));
+      overlay.classList.remove('hidden');
+    }
+
+    function updateAndDrawGoldfish(canvas) {
+      const ctx = canvas.getContext('2d');
+      const now = Date.now();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 深邃清透的藍色水池漸層與光影
+      const waterGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      waterGrad.addColorStop(0, '#38bdf8');
+      waterGrad.addColorStop(0.55, '#0284c7');
+      waterGrad.addColorStop(1, '#075985');
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 水面焦散光紋（caustics）
+      ctx.save();
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.16)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 5; i++) {
+        const cx = canvas.width * (0.14 + i * 0.18) + Math.sin(now / 900 + i) * 14;
+        const cy = canvas.height * (0.28 + (i % 2) * 0.42) + Math.cos(now / 1100 + i) * 10;
+        const r = 24 + ((now / 45 + i * 16) % 42);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r * 1.35, r * 0.72, i * 0.35, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 繪製點擊水波紋
+      gfRipples = gfRipples.filter((rp) => rp.alpha > 0.02);
+      gfRipples.forEach((rp) => {
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${rp.alpha})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        rp.radius += 2.2;
+        rp.alpha *= 0.92;
+      });
+
+      // 繪製可愛金魚與水草
+      gfEntities.forEach((ent, i) => {
+        ent.x += ent.vx;
+        ent.y += ent.vy;
+        if (ent.x < 32 || ent.x > canvas.width - 32) ent.vx *= -1;
+        if (ent.y < 32 || ent.y > canvas.height - 32) ent.vy *= -1;
+
+        const angle = Math.atan2(ent.vy, ent.vx);
+        const wag = Math.sin(now / 110 + i * 1.7) * 0.38;
+
+        ctx.save();
+        ctx.translate(ent.x, ent.y);
+        ctx.rotate(angle);
+
+        // 柔和陰影
+        ctx.fillStyle = 'rgba(3, 105, 161, 0.35)';
+        ctx.beginPath();
+        ctx.ellipse(0, 8 * (ent.scale || 1), 18 * (ent.scale || 1), 10 * (ent.scale || 1), 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const isGiant = ent.type === 'giant';
+        const isDemekin = ent.type === 'demekin';
+        const scale = ent.scale || 1;
+
+        // 巨大稀有魚專屬金色光暈
+        if (isGiant) {
+          const pulse = 0.55 + Math.sin(now / 180 + i) * 0.25;
+          const aura = ctx.createRadialGradient(0, 0, 10, 0, 0, 44 * scale);
+          aura.addColorStop(0, `rgba(254, 240, 138, ${pulse})`);
+          aura.addColorStop(0.6, `rgba(251, 191, 36, ${pulse * 0.45})`);
+          aura.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(0, 0, 44 * scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.save();
+        ctx.scale(scale, scale);
+
+        // 飄逸尾巴
+        ctx.fillStyle = isGiant
+          ? (ent.rareVariant === 'gold_dragon' ? '#fde047' : '#fda4af')
+          : (isDemekin ? '#1e293b' : '#fb7185');
+        ctx.beginPath();
+        ctx.moveTo(-12, 0);
+        ctx.quadraticCurveTo(-28, -14 + wag * 20, -35, -5 + wag * 12);
+        ctx.quadraticCurveTo(-24, 0, -35, 5 - wag * 12);
+        ctx.quadraticCurveTo(-28, 14 - wag * 20, -12, 0);
+        ctx.fill();
+
+        // 圓潤魚身
+        ctx.fillStyle = isGiant
+          ? (ent.rareVariant === 'gold_dragon' ? '#f59e0b' : '#e11d48')
+          : (isDemekin ? '#0f172a' : '#f97316');
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 17, 12.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 魚身斑紋（一般紅白金魚或巨大稀有錦鯉）
+        if (!isDemekin) {
+          ctx.fillStyle = isGiant && ent.rareVariant === 'gold_dragon' ? '#fef9c3' : '#fff7ed';
+          ctx.beginPath();
+          ctx.ellipse(-2, -3, 7, 5, -0.2, 0, Math.PI * 2);
+          ctx.ellipse(7, 2, 5, 3.5, 0.4, 0, Math.PI * 2);
+          ctx.fill();
+          if (isGiant) {
+            ctx.fillStyle = '#d4a853';
+            ctx.beginPath();
+            ctx.arc(-8, 3, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 可愛眼睛（黑出目金魚有突出眼泡）
+        if (isDemekin) {
+          ctx.fillStyle = '#334155';
+          ctx.beginPath();
+          ctx.arc(9, -11, 5.5, 0, Math.PI * 2);
+          ctx.arc(9, 11, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(10, -5.5, 3.2, 0, Math.PI * 2);
+        ctx.arc(10, 5.5, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(11, -5.5, 1.7, 0, Math.PI * 2);
+        ctx.arc(11, 5.5, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+        ctx.restore();
+      });
+
+      // 浮動得分提示
+      gfPopups = gfPopups.filter((pop) => pop.alpha > 0.03);
+      gfPopups.forEach((pop) => {
+        ctx.save();
+        ctx.globalAlpha = pop.alpha;
+        ctx.font = 'bold 16px Inter, "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = pop.pts >= 0 ? '#fef08a' : '#fda4af';
+        ctx.fillText(pop.pts >= 0 ? `+${pop.pts}` : `${pop.pts}`, pop.x, pop.y);
+        ctx.restore();
+        pop.y -= 1.2;
+        pop.alpha *= 0.94;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('goldfish-canvas');
+      if (canvas) {
+        canvas.addEventListener('click', (e) => {
+          if (!gfRunning) return;
+          const rect = canvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          gfRipples.push({ x, y, radius: 6, alpha: 0.9 });
+          const idx = gfEntities.findIndex((ent) => Math.hypot(ent.x - x, ent.y - y) <= ent.radius + 10);
+          if (idx !== -1) {
+            const hit = gfEntities[idx];
+            gfScore = Math.max(0, gfScore + hit.pts);
+            document.getElementById('gf-score').textContent = String(gfScore);
+            gfPopups.push({ x: hit.x, y: hit.y, pts: hit.pts, alpha: 1 });
+            gfEntities.splice(idx, 1);
+            const respawnPool = spawnGoldfishEntities(canvas);
+            const replacement = hit.type === 'giant'
+              ? respawnPool.find((e) => e.type === 'giant') || respawnPool[0]
+              : respawnPool.find((e) => e.type !== 'giant') || respawnPool[0];
+            gfEntities.push(replacement);
+          }
+        });
+      }
+      window.addEventListener('resize', resizeGoldfishCanvas);
+      startRingMeter();
+    });
+
+    // --- 套圈圈邏輯 ---
+    function renderRingPrizes() {
+      const wrap = document.getElementById('ring-prizes');
+      if (!wrap) return;
+      wrap.innerHTML = RING_PRIZES.map((p) => `
+        <div class="rounded-xl bg-washi border border-ink/10 p-2.5 text-center">
+          <div class="text-2xl">${p.icon}</div>
+          <div class="text-xs font-bold text-indigoDeep mt-1">${currentLang === 'zh' ? p.zh : p.ja}</div>
+          <div class="text-[11px] text-vermilion font-semibold">+${p.pts}</div>
+        </div>
+      `).join('');
+    }
+
+    function startRingMeter() {
+      cancelAnimationFrame(ringRafId);
+      const step = () => {
+        if (ringActive) {
+          ringPos += ringDir * 1.45;
+          if (ringPos >= 96) { ringPos = 96; ringDir = -1; }
+          if (ringPos <= 0) { ringPos = 0; ringDir = 1; }
+          const cursor = document.getElementById('ring-cursor');
+          if (cursor) cursor.style.left = `${ringPos}%`;
+        }
+        ringRafId = requestAnimationFrame(step);
+      };
+      step();
+    }
+
+    function throwRing() {
+      if (!ringActive || ringLeft <= 0) return;
+      ringLeft -= 1;
+      document.getElementById('ring-left').textContent = String(ringLeft);
+
+      const prize = RING_PRIZES.find((p) => ringPos >= p.min && ringPos <= p.max);
+      const dict = I18N[currentLang];
+      const logEl = document.getElementById('ring-log');
+
+      if (prize) {
+        ringScore += prize.pts;
+        document.getElementById('ring-score').textContent = String(ringScore);
+        const prizeName = currentLang === 'zh' ? prize.zh : prize.ja;
+        logEl.textContent = dict['game.ring.hit'].replace('{prize}', prizeName).replace('{pts}', String(prize.pts));
+      } else {
+        logEl.textContent = dict['game.ring.miss'];
+      }
+
+      if (ringLeft === 0) {
+        ringActive = false;
+        if (ringScore > ringBest) ringBest = ringScore;
+        if (ringScore >= 50) {
+          stampedZones.add('yatai');
+          renderZones();
+          renderStamps();
+        }
+        updateGameLabels();
+        logEl.textContent = dict['game.ring.over'].replace('{score}', String(ringScore));
+      }
+    }
+
+    function resetRingGame() {
+      ringLeft = 5;
+      ringScore = 0;
+      ringActive = true;
+      document.getElementById('ring-left').textContent = '5';
+      document.getElementById('ring-score').textContent = '0';
+      document.getElementById('ring-log').textContent = I18N[currentLang]['game.ring.ready'];
+      updateGameLabels();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('ticket-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleTicketSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('ticket-name').value.trim() || 'Guest';
+      const feedback = document.getElementById('ticket-feedback');
+      feedback.textContent = I18N[currentLang]['modal.success'].replace('{name}', name);
+      feedback.classList.remove('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // 初始化
+    setLanguage('zh');
+    updateOmikujiCountText();
+  </script>
+</body>
+</html>
